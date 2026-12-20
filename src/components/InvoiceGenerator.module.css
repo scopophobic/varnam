@@ -32,13 +32,12 @@
 .secondary { border: 1px solid #0F766E; color: #0F766E; background: #fff; }
 .preview { scroll-margin-top: 100px; }
 .brandPreview { background: #fff; color: #17211f; border: 1px solid #D7DED9; padding: 28px; box-shadow: 0 12px 34px #183b3212; min-height: 660px; font-family: var(--font-sans), Arial, sans-serif; }
-.letterhead { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; align-items: center; gap: 15px; padding-bottom: 17px; border-bottom: 1px solid #B9C9C1; }
-.logo { width: 74px; height: 74px; object-fit: contain; flex-shrink: 0; }
+.letterhead { display: grid; grid-template-columns: 82px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding-bottom: 17px; border-bottom: 1px solid #B9C9C1; }
+.logo { width: 82px; height: auto; object-fit: contain; flex-shrink: 0; }
 .agencyIdentity { min-width: 0; }
-.agencyName { font-family: var(--font-serif), Georgia, serif; color: #17211f; font-size: 25px; line-height: 1; letter-spacing: -.04em; }
-.agencyTagline { color: #0F766E; font-size: 9px; font-weight: 700; letter-spacing: .12em; margin-top: 5px; }
-.agencyAddress { font-size: 9px; color: #53635d; line-height: 1.45; margin-top: 11px; }
-.agencyContact { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; color: #53635d; font-size: 8px; }
+.agencyBrand { font-family: var(--font-brand-script), 'Playball', Georgia, serif; color: #684c31; font-size: 24px; font-weight: 400; line-height: 1.15; padding-bottom: 5px; border-bottom: 1px solid #9c9287; }
+.agencyAddress { font-size: 9px; color: #53635d; line-height: 1.45; margin-top: 6px; }
+.agencyContact { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; color: #53635d; font-size: 8px; }
 .headerStamp { align-self: start; text-align: right; padding-top: 4px; }
 .headerStamp span { display: block; color: #0F766E; font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .headerStamp strong { display: block; color: #53635d; font-size: 8px; font-weight: 500; margin-top: 7px; overflow-wrap: anywhere; max-width: 110px; }
@@ -84,8 +83,9 @@
   .header { margin-bottom: 24px; }
   .layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .brandPreview { padding: 18px; }
-  .letterhead { grid-template-columns: 58px minmax(0, 1fr); gap: 10px; }
-  .logo { width: 58px; height: 58px; }
+  .letterhead { grid-template-columns: 64px minmax(0, 1fr); gap: 10px; }
+  .logo { width: 64px; height: auto; }
+  .agencyBrand { font-size: 20px; }
   .headerStamp { grid-column: 2; text-align: left; margin-top: -7px; }
   .headerStamp strong { max-width: none; }
   .documentBar { align-items: flex-start; }

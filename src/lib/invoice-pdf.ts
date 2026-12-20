@@ -12,7 +12,7 @@ function loadImage(src: string) {
 }
 
 /** Render the branded invoice preview to a canvas, then place that exact page in jsPDF. */
-export async function generateInvoicePdf(draft: InvoiceDraft) {
+export async function generateInvoicePdf(draft: InvoiceDraft, brandScriptFont?: string) {
   const error = validateInvoice(draft)
   if (error) throw new Error(error)
   const { jsPDF } = await import('jspdf')
@@ -36,6 +36,13 @@ export async function generateInvoicePdf(draft: InvoiceDraft) {
   const malayalamFont = getComputedStyle(document.documentElement).getPropertyValue('--font-mlm').trim() || 'sans-serif'
   const font = `${malayalamFont}, Arial, ${sansFont}`
   const serif = `Georgia, ${serifFont}`
+  const scriptFont = brandScriptFont || "'Playball', Georgia, serif"
+  if (typeof document.fonts?.load === 'function') {
+    await Promise.allSettled([
+      document.fonts.load(`400 28px ${scriptFont}`, agency.displayName),
+      document.fonts.ready,
+    ])
+  }
   const colors = { ink: '#17211f', teal: '#0F766E', muted: '#53635d', light: '#EFF5F1', line: '#B9C9C1', paleLine: '#D7DED9' }
   const text = (value: string, x: number, y: number, size = 12, color = colors.ink, weight = '400', family = font) => {
     ctx.font = `${weight} ${size}px ${family}`
@@ -61,13 +68,21 @@ export async function generateInvoicePdf(draft: InvoiceDraft) {
 
   ctx.fillStyle = '#FFFFFF'
   ctx.fillRect(0, 0, PAGE.width, PAGE.height)
-  ctx.drawImage(logo, 36, 24, 90, 90)
-  text(agency.name, 145, 34, 22, colors.ink, '700', serif)
-  text(agency.tagline, 145, 61, 9, colors.teal, '700')
-  agency.address.forEach((line, index) => text(line, 145, 80 + index * 13, 8, colors.muted))
-  text(`${agency.phone}  |  ${agency.website}`, 145, 111, 8, colors.muted)
-  text(draft.kind.toUpperCase(), 465, 37, 9, colors.teal, '700')
-  text(draft.reference, 465, 56, 8, colors.muted)
+  const logoWidth = 96
+  const logoHeight = logo.naturalWidth > 0 ? Math.round((logo.naturalHeight / logo.naturalWidth) * logoWidth) : 88
+  ctx.drawImage(logo, 40, 30, logoWidth, logoHeight)
+  const brandX = 148
+  const brandMaxWidth = 304
+  ctx.font = `400 25px ${scriptFont}`
+  const measuredBrand = ctx.measureText(agency.displayName).width
+  const brandSize = measuredBrand > brandMaxWidth ? Math.floor((25 * brandMaxWidth) / measuredBrand) : 25
+  text(agency.displayName, brandX, 38 + (25 - brandSize) * 0.5, brandSize, agency.brandColor, '400', scriptFont)
+  ctx.fillStyle = '#9C9287'
+  ctx.fillRect(brandX, 71, brandMaxWidth, 1)
+  agency.address.forEach((line, index) => text(line, brandX, 79 + index * 13, 8, colors.muted))
+  text(`${agency.phone}  |  ${agency.website}`, brandX, 108, 8, colors.muted)
+  text(draft.kind.toUpperCase(), 468, 40, 9, colors.teal, '700')
+  text(draft.reference, 468, 59, 8, colors.muted)
   rule(140)
   text(draft.kind === 'Quotation' ? 'PREPARED FOR' : 'BILL TO', 44, 164, 8, colors.muted, '700')
   text(draft.customer.trim(), 44, 180, 16, colors.ink, '700', serif)

@@ -1,10 +1,18 @@
 'use client'
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { Playball } from 'next/font/google'
 import Link from 'next/link'
 import Image from 'next/image'
 import { agency, formatAmount, newInvoiceDraft, validateInvoice, type InvoiceDraft } from '@/lib/invoice'
 import styles from './InvoiceGenerator.module.css'
+
+const brandScript = Playball({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-brand-script',
+  display: 'swap',
+})
 
 type GeneratedDocument = { file: File; previews: string[]; url: string }
 
@@ -45,7 +53,7 @@ export default function InvoiceGenerator({ initialDraft }: { initialDraft: Invoi
     setMessage('')
     try {
       const { generateInvoicePdf } = await import('@/lib/invoice-pdf')
-      const result = await generateInvoicePdf(draft)
+      const result = await generateInvoicePdf(draft, brandScript.style.fontFamily)
       setGenerated({ ...result, url: URL.createObjectURL(result.file) })
       setMessage('PDF ready. Check the preview, then share or download.')
       requestAnimationFrame(() => previewRef.current?.focus())
@@ -82,7 +90,7 @@ export default function InvoiceGenerator({ initialDraft }: { initialDraft: Invoi
   }
 
   return (
-    <main className={styles.shell}>
+    <main className={`${styles.shell} ${brandScript.variable}`}>
       <div className={styles.container}>
         <Link href="/admin" className={styles.back}>← Back to admin</Link>
         <header className={styles.header}>
@@ -147,10 +155,9 @@ export default function InvoiceGenerator({ initialDraft }: { initialDraft: Invoi
             ) : (
               <div className={styles.brandPreview}>
                 <div className={styles.letterhead}>
-                  <Image src="/images/branding/varnam-logo.png" alt="Varnam Painting & Designs logo" width={2000} height={2000} className={styles.logo} />
+                  <Image src="/images/branding/varnam-logo.png" alt="Varnam Painting & Design logo" width={510} height={470} className={styles.logo} />
                   <div className={styles.agencyIdentity}>
-                    <p className={styles.agencyName}>{agency.name}</p>
-                    <p className={styles.agencyTagline}>{agency.tagline}</p>
+                    <p className={styles.agencyBrand}>{agency.displayName}</p>
                     <div className={styles.agencyAddress}>{agency.address.map(line => <p key={line}>{line}</p>)}</div>
                     <div className={styles.agencyContact}><span>{agency.phone}</span><span>{agency.website}</span></div>
                   </div>
