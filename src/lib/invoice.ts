@@ -14,7 +14,7 @@ export interface InvoiceDraft {
 export const agency = {
   name: 'Varnam',
   tagline: 'Painting and Designs',
-  displayName: 'Varnam Painting & Design',
+  displayName: 'Varnam Painting & Designs',
   brandColor: '#684c31',
   address: ['Peringilipuram Nandanam, Peringilipuram,', 'Ennakkad, Kerala 689624'],
   phone: '+91 9526100862 / +91 9656200862',
