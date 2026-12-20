@@ -155,7 +155,7 @@ export default function InvoiceGenerator({ initialDraft }: { initialDraft: Invoi
             ) : (
               <div className={styles.brandPreview}>
                 <div className={styles.letterhead}>
-                  <Image src="/images/branding/varnam-logo.png" alt="Varnam Painting & Design logo" width={510} height={470} className={styles.logo} />
+                  <Image src="/images/branding/varnam-logo.png" alt="Varnam Painting & Designs logo" width={510} height={470} className={styles.logo} />
                   <div className={styles.agencyIdentity}>
                     <p className={styles.agencyBrand}>{agency.displayName}</p>
                     <div className={styles.agencyAddress}>{agency.address.map(line => <p key={line}>{line}</p>)}</div>
