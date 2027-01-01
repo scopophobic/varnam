@@ -145,10 +145,16 @@ export default function AdminDashboard() {
           </button>
         </div>
 
-        <Link href="/admin/invoices" className="mb-6 flex min-h-14 items-center justify-between gap-4 rounded-lg bg-teal px-5 py-4 text-white transition-colors hover:bg-teal-dark">
-          <span className="font-medium">Invoices & quotations</span>
-          <span className="text-sm">Create PDF →</span>
-        </Link>
+        <div className="mb-6 grid gap-3 sm:grid-cols-2">
+          <Link href="/admin/invoices" className="flex min-h-14 items-center justify-between gap-4 rounded-lg bg-teal px-5 py-4 text-white transition-colors hover:bg-teal-dark">
+            <span className="font-medium">Invoices & quotations</span>
+            <span className="text-sm">Create PDF →</span>
+          </Link>
+          <Link href="/admin/settlement" className="flex min-h-14 items-center justify-between gap-4 rounded-lg border border-teal bg-white px-5 py-4 text-teal transition-colors hover:bg-teal/5">
+            <span className="font-medium">Payment cleared & thank you</span>
+            <span className="text-sm">Create PDF →</span>
+          </Link>
+        </div>
 
         <div className="mb-8 flex gap-1 border-b border-border">
           {(['messages', 'gallery'] as Tab[]).map((t) => (
