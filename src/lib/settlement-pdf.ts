@@ -108,7 +108,7 @@ export async function generateSettlementPdf(draft: SettlementDraft, brandScriptF
 
   const pdf = new jsPDF({ unit: 'pt', format: 'a4', compress: true })
   pdf.setProperties({
-    title: `Payment Cleared ${draft.reference}`,
+    title: `Payment Cleared - ${draft.customer.trim()}`,
     author: agency.displayName,
   })
 
@@ -222,7 +222,7 @@ export async function generateSettlementPdf(draft: SettlementDraft, brandScriptF
   text(`${agency.phone}  |  ${agency.website}`, brandX, 111, 8, colors.muted)
 
   text('Payment cleared', PAGE.right, 47, 9.5, colors.teal, '600', font, 'right')
-  text(draft.reference.trim(), PAGE.right, 63, 8, colors.muted, '400', font, 'right')
+  text(formatLongDate(draft.settlementDate), PAGE.right, 63, 8, colors.muted, '400', font, 'right')
   rule(144, colors.rule)
 
   // Editorial hero greeting paired with crisp angled teal seal
@@ -255,18 +255,14 @@ export async function generateSettlementPdf(draft: SettlementDraft, brandScriptF
   const metaY = Math.max(hy + 22, 314)
   rule(metaY, colors.line)
   const colDate = PAGE.left
-  const colRef = PAGE.left + 126
-  const colProject = PAGE.left + 278
+  const colProject = PAGE.left + 150
   const colCleared = PAGE.right
 
   const projectText = draft.projectReference.trim() || 'Painting & design work'
-  const projectLines = wrap(projectText, 146, 9.2, '600').slice(0, 2)
+  const projectLines = wrap(projectText, 240, 9.2, '600').slice(0, 2)
 
   text('Date', colDate, metaY + 13, 8, colors.lightInk, '500')
   text(formatLongDate(draft.date), colDate, metaY + 27, 9.2, colors.ink, '600')
-
-  text('Reference', colRef, metaY + 13, 8, colors.lightInk, '500')
-  text(draft.reference.trim(), colRef, metaY + 27, 8.8, colors.ink, '600')
 
   text('Project', colProject, metaY + 13, 8, colors.lightInk, '500')
   projectLines.forEach((line, i) => text(line, colProject, metaY + 27 + i * 12.5, 9.2, colors.ink, '600'))
@@ -363,7 +359,10 @@ export async function generateSettlementPdf(draft: SettlementDraft, brandScriptF
     pdf.link(linkRect.x, linkRect.y, linkRect.w, linkRect.h, { url: linkRect.url })
   }
 
-  const filename = `payment-cleared-${draft.reference.replace(/[^a-zA-Z0-9_-]/g, '-')}.pdf`
+  const safeCustomer = draft.customer.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  const filename = safeCustomer
+    ? `payment-cleared-${safeCustomer}-${draft.settlementDate}.pdf`
+    : `payment-cleared-${draft.settlementDate}.pdf`
   const blob = pdf.output('blob')
   const file = typeof File === 'function'
     ? new File([blob], filename, { type: 'application/pdf' })
