@@ -2,7 +2,6 @@ export const DEFAULT_REVIEW_URL = 'https://share.google/OKAMPWkslkBcfXUEj'
 
 export interface SettlementDraft {
   customer: string
-  reference: string
   date: string
   settlementDate: string
   address: string
@@ -20,23 +19,10 @@ function getTodayIST() {
   }).format(new Date())
 }
 
-function createReferenceId() {
-  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
-    return crypto.randomUUID().slice(0, 8).toUpperCase()
-  }
-  if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
-    const bytes = new Uint8Array(4)
-    crypto.getRandomValues(bytes)
-    return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('').toUpperCase()
-  }
-  return Math.random().toString(16).slice(2, 10).toUpperCase()
-}
-
 export function newSettlementDraft(): SettlementDraft {
   const date = getTodayIST()
   return {
     customer: '',
-    reference: `VAR-${date.replaceAll('-', '')}-${createReferenceId()}`,
     date,
     settlementDate: date,
     address: '',
@@ -86,7 +72,6 @@ function isValidDate(value: string) {
 
 export function validateSettlement(draft: SettlementDraft): string | null {
   if (!draft.customer.trim()) return 'Enter the client name.'
-  if (!draft.reference.trim()) return 'Enter a reference or invoice number.'
   if (!isValidDate(draft.date)) return 'Choose a valid document date.'
   if (!isValidDate(draft.settlementDate)) return 'Choose a valid settlement date.'
   if (draft.reviewUrl.trim() && !normalizeReviewUrl(draft.reviewUrl)) {

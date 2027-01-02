@@ -140,16 +140,6 @@ export default function SettlementGenerator({ initialDraft }: { initialDraft: Se
                 onChange={event => update('customer', event.target.value)}
               />
 
-              <label htmlFor="settlement-reference">Reference / Invoice No. <span>(required)</span></label>
-              <input
-                id="settlement-reference"
-                required
-                maxLength={40}
-                placeholder="e.g. INV-2027-001"
-                value={draft.reference}
-                onChange={event => update('reference', event.target.value)}
-              />
-
               <label htmlFor="settlement-project">Project <span>(optional)</span></label>
               <textarea
                 id="settlement-project"
@@ -285,7 +275,7 @@ export default function SettlementGenerator({ initialDraft }: { initialDraft: Se
                     </div>
                     <div className={styles.stamp}>
                       <span>Payment cleared</span>
-                      <strong>{draft.reference}</strong>
+                      <strong>{formatLongDate(draft.settlementDate)}</strong>
                     </div>
                   </div>
 
@@ -316,10 +306,6 @@ export default function SettlementGenerator({ initialDraft }: { initialDraft: Se
                       <div className={styles.ledgerItem}>
                         <dt>Date</dt>
                         <dd>{formatLongDate(draft.date)}</dd>
-                      </div>
-                      <div className={styles.ledgerItem}>
-                        <dt>Reference</dt>
-                        <dd>{draft.reference || '—'}</dd>
                       </div>
                       <div className={styles.ledgerItem}>
                         <dt>Project</dt>
